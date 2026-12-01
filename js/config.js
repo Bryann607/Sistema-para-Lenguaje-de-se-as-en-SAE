@@ -23,9 +23,10 @@ export const DATASET_MANIFEST = 'data/dataset/manifest.json';
 // aquí la URL pública del backend Vercel (sin / al final). Nunca pongas secretos aquí.
 export const CHATBOT_API_BASE_URL = ''; // Ej.: 'https://sae-upsjb.vercel.app' al usar GitHub Pages
 
-// ---- Nube (Supabase), OPCIONAL: déjalas vacías para trabajar solo con Git (ver docs/SUPABASE.md) ----
-// La clave «anon» es pública por diseño; la protección real son las reglas RLS de supabase/esquema.sql.
-
+// ---- Nube (Supabase) ----
+// La clave publishable/anon es pública por diseño. Las tablas y buckets se protegen
+// mediante RLS; nunca coloques aquí una clave secret/service_role.
+// En Vercel, tools/armar_vercel.py sustituye estos valores por las variables del proyecto.
 export const SUPABASE_URL = 'https://etoipofuywnxrarbrkfc.supabase.co';
 export const SUPABASE_ANON_KEY = 'sb_publishable_xzhNUGWLiaqAB-1buZsRoQ_gPzX7YO6';
 export const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';

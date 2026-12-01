@@ -2,7 +2,11 @@
 :root { --sae-accent:#a71930; --sae-accent-2:#d83b52; --sae-glow:rgba(167,25,48,.16); }
 html { scroll-behavior:smooth; }
 body { background:radial-gradient(ellipse at 12% 0%, rgba(167,25,48,.055), transparent 34%), var(--papel, #f5f6f8); }
-.cabecera { position:sticky; top:0; z-index:20; backdrop-filter:blur(14px); background:rgba(255,255,255,.92); box-shadow:0 5px 24px rgba(20,25,35,.055); }
+.cabecera { position:sticky; top:0; z-index:20; background:linear-gradient(115deg,#a90025 0%,#d4002e 55%,#ef1745 100%); color:#fff; box-shadow:0 7px 24px rgba(102,0,24,.22); }
+.cabecera .titulo h1, .cabecera .titulo p, .cabecera .tab { color:#fff; }
+.cabecera .tab[aria-current="page"] { border-bottom-color:#fff; }
+.cabecera .btn-borde { border-color:rgba(255,255,255,.8); color:#fff; }
+.cabecera .btn-borde:hover, .cabecera .tab:hover { background:rgba(255,255,255,.14); }
 .cabecera-in { transition:min-height .25s ease, padding .25s ease; }
 .logo { transition:transform .35s ease; }
 .logo:hover { transform:rotate(-4deg) scale(1.045); }
@@ -46,3 +50,20 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline:3px solid r
 @keyframes sae-ripple { to { transform:scale(4); opacity:0; } }
 @media (max-width:700px) { .cabecera { position:relative; } .tarjeta, .temas { box-shadow:0 7px 22px rgba(22,27,38,.06); } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } .sae-loader { transition:none; } }
+
+
+/* Chatbot: presencia visual, escritura y llegada de respuestas. */
+.chatbot-card { border-top-color:var(--accion); }
+.chat-header { background:linear-gradient(110deg,#fff 0%,#fff7f8 100%); }
+.chat-avatar { animation:sae-avatar-breathe 3.2s ease-in-out infinite; }
+.chat-sub::before { box-shadow:0 0 0 0 rgba(23,121,74,.35); animation:sae-online-pulse 2s ease-out infinite; }
+.msg-bot .burbuja { border-left-color:var(--accion); }
+.msg-typing .burbuja { display:inline-flex; align-items:center; min-height:44px; background:linear-gradient(110deg,#fff,#fff7f8); }
+.typing-dots { display:inline-flex; align-items:center; gap:.55rem; font-style:normal; }
+.typing-dots::after { content:""; width:24px; height:7px; display:inline-block; background:radial-gradient(circle,var(--accion) 2px,transparent 3px) 0 50%/8px 7px repeat-x; animation:sae-typing 1s steps(3,end) infinite; }
+.msg-bot:not(.msg-typing) .burbuja { animation:sae-bubble-arrive .42s cubic-bezier(.2,.8,.2,1) both; }
+.chatbot-card:focus-within { box-shadow:0 14px 38px rgba(102,0,24,.11); border-color:rgba(212,0,46,.25); }
+@keyframes sae-avatar-breathe { 0%,100% { box-shadow:0 0 0 4px rgba(212,0,46,.07); } 50% { box-shadow:0 0 0 8px rgba(212,0,46,.13); } }
+@keyframes sae-online-pulse { 0% { box-shadow:0 0 0 0 rgba(23,121,74,.35); } 70%,100% { box-shadow:0 0 0 7px rgba(23,121,74,0); } }
+@keyframes sae-typing { from { background-position:0 50%; } to { background-position:-24px 50%; } }
+@keyframes sae-bubble-arrive { from { opacity:0; transform:translateY(9px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }

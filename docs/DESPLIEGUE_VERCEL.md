@@ -2,7 +2,7 @@
 
 ## Arquitectura
 
-- GitHub Pages sirve `index.html`, CSS, JavaScript, datos y el modelo de reconocimiento LSP. Vercel también publica únicamente ese frontend estático mediante `tools/armar_sitio.py`; `admin.html` queda fuera del despliegue público y se conserva para uso local.
+- GitHub Pages sirve únicamente el módulo de usuario (`index.html`) mediante `tools/armar_sitio.py`. Vercel publica el módulo de usuario y el panel `admin.html` mediante `tools/armar_vercel.py`, además de las funciones serverless `/api`.
 - Vercel ejecuta las funciones `api/chat.js`, `api/verify.js` y `api/models.js`.
 - Groq se invoca exclusivamente desde Vercel. El navegador nunca recibe la API Key ni decide el modelo.
 - `admin.html` se mantiene para grabar muestras, entrenar y trabajar con Supabase. Ya no configura el chatbot.
@@ -38,20 +38,24 @@ El puerto puede cambiar; utiliza el que muestre la terminal.
 ## 3. Desplegar backend en Vercel
 
 1. Sube el proyecto a un repositorio GitHub. Antes, verifica que `.env.local` no esté en los archivos preparados para commit.
-2. Importa ese repositorio desde Vercel. `vercel.json` ejecuta el empaquetador y publica `_site`, por lo que no expone `admin.html` ni los archivos de entrenamiento.
-3. En Vercel → Project → Settings → Environment Variables, agrega:
-   - `GROQ_API_KEY`: tu clave privada de Groq.
+2. Importa ese repositorio desde Vercel. `vercel.json` ejecuta `tools/armar_vercel.py` y publica `_site`, que incluye `index.html`, `admin.html`, los módulos del administrador y los archivos de entrenamiento necesarios.
+3. En Vercel → Project → Settings → Environment Variables, agrega para **Production**:
+   - `GROQ_API_KEY`: tu clave privada de Groq (solo backend).
    - `GROQ_MODEL`: `openai/gpt-oss-120b`.
-   - `ALLOWED_ORIGINS`: el origen exacto del sitio público, por ejemplo `https://TU_USUARIO.github.io`.
+   - `SUPABASE_URL`: URL del proyecto Supabase.
+   - `SUPABASE_ANON_KEY`: clave `publishable` (`sb_publishable_…`) o `anon` pública (nunca `service_role`).
+   - `ALLOWED_ORIGINS`: solo si el frontend llama desde otro dominio; para frontend y API en el mismo dominio no es necesario.
+
+El build `tools/armar_vercel.py` incluye `admin.html` y el código de administración en Vercel, y copia las variables públicas de Supabase al cliente web. La clave privada de Groq no se expone. GitHub Pages sigue publicando solo el módulo de usuario mediante `tools/armar_sitio.py`.
 4. Aplica las variables a Production (y Preview si corresponde).
 5. Despliega o vuelve a desplegar el proyecto.
 6. Comprueba `https://TU-PROYECTO.vercel.app/api/verify` y `https://TU-PROYECTO.vercel.app/api/models`.
 
-La URL de Vercel y los endpoints son públicos; la clave permanece en las variables privadas del servidor.
+La URL de Vercel y los endpoints son públicos. La clave de Groq permanece privada en el servidor; la clave publishable/anon de Supabase se incluye en el JavaScript del navegador por diseño y debe estar protegida mediante RLS.
 
 ## 4. Conectar GitHub Pages con Vercel
 
-En `js/config.js`, establece la URL base del backend, sin barra final:
+Si el frontend se publica en GitHub Pages, establece en `js/config.js` la URL base del backend Vercel, sin barra final:
 
 ```js
 export const CHATBOT_API_BASE_URL = 'https://TU-PROYECTO.vercel.app';

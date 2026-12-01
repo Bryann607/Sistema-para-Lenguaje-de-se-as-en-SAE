@@ -159,3 +159,8 @@ En Vercel configura `ALLOWED_ORIGINS` con el origen exacto de GitHub Pages (por 
 - `POST https://TU-PROYECTO.vercel.app/api/chat`: recibe los mensajes de la conversación.
 
 Para desarrollo local instala dependencias con `npm install` y ejecuta `npm run dev` (Vercel CLI). No abras `index.html` con doble clic. Consulta `docs/DESPLIEGUE_VERCEL.md` para el procedimiento completo.
+
+
+## Despliegue en Vercel
+
+Vercel usa `tools/armar_vercel.py` para publicar el módulo de usuario, el panel `admin.html` y las funciones `/api`. Configura `GROQ_API_KEY`, `GROQ_MODEL`, `SUPABASE_URL` y `SUPABASE_ANON_KEY` en Project → Settings → Environment Variables. GitHub Pages conserva su build público limitado (`tools/armar_sitio.py`).

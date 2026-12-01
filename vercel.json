@@ -1,7 +1,9 @@
 {
-  "buildCommand": "python3 tools/armar_sitio.py",
+  "buildCommand": "python3 tools/armar_vercel.py",
   "outputDirectory": "_site",
   "functions": {
-    "api/*.js": { "maxDuration": 30 }
+    "api/*.js": {
+      "maxDuration": 30
+    }
   }
 }
