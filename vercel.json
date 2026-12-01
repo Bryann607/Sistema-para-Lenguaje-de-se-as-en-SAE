@@ -1,0 +1,7 @@
+{
+  "buildCommand": "python3 tools/armar_sitio.py",
+  "outputDirectory": "_site",
+  "functions": {
+    "api/*.js": { "maxDuration": 30 }
+  }
+}
